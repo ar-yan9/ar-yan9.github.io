@@ -14,7 +14,9 @@ const demoVideos={
  'auth-log-analyzer':{mp4:'demos/auth-log-analyzer.mp4',poster:'demos/auth-log-analyzer.jpg',caption:'Real terminal run on a local machine \u00b7 13s'},
  'pcap-workbench':{mp4:'demos/pcap-workbench.mp4',poster:'demos/pcap-workbench.jpg',caption:'Real terminal run on a local machine \u00b7 10s'},
  'india-id':{mp4:'demos/india-id.mp4',poster:'demos/india-id.jpg',caption:'Real terminal run on a local machine \u00b7 15s'},
- 'aws-secret-sentinel':{mp4:'demos/aws-secret-sentinel.mp4',poster:'demos/aws-secret-sentinel.jpg',caption:'Real run against mocked AWS services \u00b7 12s'}
+ 'aws-secret-sentinel':{mp4:'demos/aws-secret-sentinel.mp4',poster:'demos/aws-secret-sentinel.jpg',caption:'Real run against mocked AWS services \u00b7 10s'},
+ 'session-gate':{mp4:'demos/session-gate.mp4',poster:'demos/session-gate.jpg',caption:'Real run in a browser \u00b7 17s'},
+ 'scopecheck':{mp4:'demos/scopecheck.mp4',poster:'demos/scopecheck.jpg',caption:'Real scan of a local lab port \u00b7 13s'}
 };
 const el=(t,c,text)=>{const n=document.createElement(t);if(c)n.className=c;if(text)n.textContent=text;return n;};
 const bars=n=>Array.from({length:n},(_,i)=>'<i style="--i:'+i+'"></i>').join('');
