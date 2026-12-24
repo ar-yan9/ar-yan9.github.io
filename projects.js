@@ -17,7 +17,8 @@ const demoVideos={
  'aws-secret-sentinel':{mp4:'demos/aws-secret-sentinel.mp4',poster:'demos/aws-secret-sentinel.jpg',caption:'Real run against mocked AWS services \u00b7 10s'},
  'session-gate':{mp4:'demos/session-gate.mp4',poster:'demos/session-gate.jpg',caption:'Real run in a browser \u00b7 17s'},
  'scopecheck':{mp4:'demos/scopecheck.mp4',poster:'demos/scopecheck.jpg',caption:'Real scan of a local lab port \u00b7 13s'},
- 'security-log-rag-assistant':{mp4:'demos/log-lens.mp4',poster:'demos/log-lens.jpg',caption:'Real search over the bundled log corpus \u00b7 13s'}
+ 'security-log-rag-assistant':{mp4:'demos/log-lens.mp4',poster:'demos/log-lens.jpg',caption:'Real search over the bundled log corpus \u00b7 13s'},
+ 'ai-resume-optimizer':{mp4:'demos/ai-resume-optimizer.mp4',poster:'demos/ai-resume-optimizer.jpg',caption:'Real API run against the FastAPI backend \u00b7 22s'}
 };
 const el=(t,c,text)=>{const n=document.createElement(t);if(c)n.className=c;if(text)n.textContent=text;return n;};
 const bars=n=>Array.from({length:n},(_,i)=>'<i style="--i:'+i+'"></i>').join('');
