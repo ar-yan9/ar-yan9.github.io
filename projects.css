@@ -37,7 +37,7 @@ body.motion-paused .project-cover{--play:paused}
 
 /* 01 Log Lens: the retrieved-evidence highlight walks the four trace lines */
 .project-cover .trace-lines span{position:relative}
-.project-cover .trace-lines span::after{content:"";position:absolute;inset:-5px -10px;border-left:2px solid #7ce8c7;background:linear-gradient(90deg,#70dfc930,#70dfc900 72%);opacity:0;animation:row-step 16s linear infinite}
+.project-cover .trace-lines span::after{content:"";position:absolute;inset:-5px -10px;border-left:1px solid #7ce8c7a8;background:linear-gradient(90deg,#70dfc916,#70dfc900 64%);opacity:0;animation:row-step 16s linear infinite}
 .project-cover .trace-lines span:nth-child(2)::after{animation-delay:4s}
 .project-cover .trace-lines span:nth-child(3)::after{animation-delay:8s}
 .project-cover .trace-lines span:nth-child(4)::after{animation-delay:12s}
