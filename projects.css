@@ -133,3 +133,6 @@ body.motion-paused .project-cover{--play:paused}
 @keyframes lambda-hit{0%,20%{box-shadow:0 0 24px #f0b35e38}30%,40%{box-shadow:0 0 30px #ffd9a099}50%,100%{box-shadow:0 0 24px #f0b35e38}}
 .project-cover .aws-alert{animation:alert-in 10s ease-in-out infinite}
 @keyframes alert-in{0%,8%{opacity:1;transform:none}20%,58%{opacity:0;transform:translateY(6px)}68%,100%{opacity:1;transform:none}}
+.local-demo .demo-video{display:block;width:100%;aspect-ratio:1080/640;height:auto;margin:14px 0 6px;border:1px solid #3b3bb52a;border-radius:10px;background:#0b0e14;object-fit:cover}
+.local-demo .demo-caption{font:10px ui-monospace,Consolas,monospace;letter-spacing:.07em;text-transform:uppercase;color:#5b6280;margin:0 0 12px}
+@media (max-width:560px){.local-demo .demo-video{border-radius:8px}}
