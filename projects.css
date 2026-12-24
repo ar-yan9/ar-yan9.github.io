@@ -25,3 +25,111 @@
 .detail-art .id-rows{top:70px}
 .detail-art .id-meta{top:200px}
 @media(max-width:520px){.id-rows{left:20px;right:20px;top:50px;font-size:10px;gap:6px}.id-rows span{padding:6px 8px}.id-meta{left:20px;top:168px;font-size:8px}.aws-flow{left:20px;right:20px;top:64px;grid-template-columns:1fr 16px 1fr 16px 1fr}.aws-node{padding:12px 2px;font-size:8.5px}.aws-alert{left:20px;right:20px;top:136px;font-size:9px;padding:7px 10px}.detail-art .aws-flow{top:64px}.detail-art .aws-alert{top:136px}.detail-art .id-rows{top:50px}.detail-art .id-meta{top:168px}}
+
+/* ---------- live covers: every project card animates continuously ----------
+   Motion runs only while the cover is on screen (IntersectionObserver adds
+   .is-live) and stops when the tab is hidden. All motion is transform, opacity
+   or clip-path on small elements, so it stays on the compositor; no canvas, so
+   there is no pixel-ratio cost. prefers-reduced-motion keeps a still frame. */
+.project-cover *{animation-play-state:var(--play,paused)!important}
+.project-cover.is-live{--play:running}
+body.motion-paused .project-cover{--play:paused}
+
+/* 01 Log Lens: the retrieved-evidence highlight walks the four trace lines */
+.project-cover .trace-lines span{position:relative}
+.project-cover .trace-lines span::after{content:"";position:absolute;inset:-5px -10px;border-left:2px solid #7ce8c7;background:linear-gradient(90deg,#70dfc930,#70dfc900 72%);opacity:0;animation:row-step 16s linear infinite}
+.project-cover .trace-lines span:nth-child(2)::after{animation-delay:4s}
+.project-cover .trace-lines span:nth-child(3)::after{animation-delay:8s}
+.project-cover .trace-lines span:nth-child(4)::after{animation-delay:12s}
+.project-cover .trace-lines .selected{animation:none}
+@keyframes row-step{0%,1%{opacity:0}4%,20%{opacity:1}26%,100%{opacity:0}}
+.project-cover .lens-ring{animation:lens-breathe 11s ease-in-out infinite}
+.project-cover .lens-sweep{position:absolute;left:50%;top:8%;width:1px;height:42%;background:linear-gradient(#9de9dc00,#9de9dcb0);transform-origin:50% 100%;animation:lens-spin 7s linear infinite;opacity:0}
+@keyframes lens-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes lens-spin{0%{transform:rotate(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:rotate(360deg);opacity:0}}
+
+/* 02 AI Resume Optimizer: sheets drift, JD keywords light, coverage fills */
+.project-cover .paper.back{animation:paper-drift-a 13s ease-in-out infinite}
+.project-cover .paper.front{animation:paper-drift-b 11s ease-in-out infinite}
+@keyframes paper-drift-a{0%,100%{transform:rotate(10deg) translateY(0)}50%{transform:rotate(11.4deg) translateY(-7px)}}
+@keyframes paper-drift-b{0%,100%{transform:rotate(-8deg) translateY(0)}50%{transform:rotate(-6.6deg) translateY(-5px)}}
+.project-cover .paper b{animation:kw-match 6s ease-in-out infinite}
+.project-cover .paper b:nth-of-type(2){animation-delay:3s}
+@keyframes kw-match{0%,62%,100%{transform:translateY(0);box-shadow:0 0 0 0 #b98fe000}14%,34%{transform:translateY(-1px);box-shadow:0 0 0 3px #b98fe055}}
+.project-cover .kw-bar{position:relative;height:3px;background:#cdb8dd;margin-top:7px;overflow:hidden}
+.project-cover .kw-bar::after{content:"";position:absolute;inset:0;background:#7c5aa0;transform-origin:left;animation:kw-fill 9s ease-in-out infinite}
+@keyframes kw-fill{0%{transform:scaleX(.18)}45%,58%{transform:scaleX(.74)}100%{transform:scaleX(.18)}}
+
+/* 03 Secret Scanner: the sweep finds a value, the value becomes bullets */
+.project-cover .scan-sweep{animation:sweep-loop 7s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes sweep-loop{0%{transform:translateY(-48%)}100%{transform:translateY(48%)}}
+.project-cover .scan-brackets strong{display:grid;place-items:center}
+.project-cover .scan-brackets strong em{grid-area:1/1;font-style:normal}
+.project-cover .scan-brackets .raw{animation:secret-raw 9s ease-in-out infinite}
+.project-cover .scan-brackets .msk{opacity:0;animation:secret-msk 9s ease-in-out infinite}
+@keyframes secret-raw{0%,42%{opacity:1}50%,100%{opacity:0}}
+@keyframes secret-msk{0%,42%{opacity:0}50%,100%{opacity:1}}
+
+/* 04 Auth Log Analyzer: a burst of failures, then one success */
+.project-cover .event-bars i{animation:bar-wave 7s ease-in-out infinite;animation-delay:calc(var(--i,0)*.22s)}
+@keyframes bar-wave{0%,100%{transform:scaleY(.62)}40%{transform:scaleY(1)}56%{transform:scaleY(.86)}}
+.project-cover .event-line span{animation:chip-tick 7s ease-in-out infinite}
+.project-cover .event-line span:nth-of-type(2){animation-delay:.35s}
+.project-cover .event-line span:nth-of-type(3){animation-delay:.7s}
+.project-cover .event-line span.ok{animation-delay:1.05s}
+@keyframes chip-tick{0%,100%{opacity:.5;border-color:#c6977c}14%,44%{opacity:1;border-color:#a95336}}
+.project-cover .event-line b{animation:review-pulse 7s ease-in-out infinite}
+@keyframes review-pulse{0%,100%{opacity:.5}44%,72%{opacity:1}}
+
+/* 05 PCAP Workbench: packets keep crossing the wire */
+.project-cover .flow i{width:100%;height:0;top:50%;background:none;box-shadow:none;animation:packet-run 6s linear infinite}
+.project-cover .flow i::before{content:"";position:absolute;left:0;top:-3px;width:12px;height:6px;border-radius:3px;background:#9ad2ff;box-shadow:0 0 10px #9ad2ff80}
+.project-cover .flow i:nth-child(1){animation-delay:0s}
+.project-cover .flow i:nth-child(2){animation-delay:2s}
+.project-cover .flow i:nth-child(3){animation-delay:4s}
+@keyframes packet-run{0%{transform:translateX(-2%);opacity:0}9%{opacity:1}88%{opacity:1}100%{transform:translateX(100%);opacity:0}}
+.project-cover .node.source{animation:node-ping 6s ease-in-out infinite}
+@keyframes node-ping{0%,6%{box-shadow:0 0 30px #75abfa20}12%,100%{box-shadow:0 0 34px #9ad2ff66}}
+
+/* 06 ScopeCheck: each port is checked in turn, the ring keeps sweeping */
+.project-cover .port-rows span{position:relative}
+.project-cover .port-rows span::after{content:"";position:absolute;inset:-3px -8px;border-left:2px solid #7fb0ff;background:linear-gradient(90deg,#5f9dff26,#5f9dff00 70%);opacity:0;animation:port-step 12s linear infinite}
+.project-cover .port-rows span:nth-child(2)::after{animation-delay:3s}
+.project-cover .port-rows span:nth-child(3)::after{animation-delay:6s}
+.project-cover .port-rows span:nth-child(4)::after{animation-delay:9s}
+@keyframes port-step{0%,2%{opacity:0}6%,22%{opacity:1}28%,100%{opacity:0}}
+.project-cover .scope-ring::after{content:"";position:absolute;left:50%;top:8%;width:1px;height:42%;background:linear-gradient(#7fb0ff00,#7fb0ffcc);transform-origin:50% 100%;animation:radar-spin 8s linear infinite;opacity:0}
+@keyframes radar-spin{0%{transform:rotate(0);opacity:0}8%{opacity:1}92%{opacity:1}100%{transform:rotate(360deg);opacity:0}}
+
+/* 07 Session Gate: the passphrase fills in, the lock changes state */
+.project-cover .gate-card b{clip-path:inset(0 100% 0 0);animation:gate-type 12s steps(8,end) infinite}
+@keyframes gate-type{0%,6%{clip-path:inset(0 100% 0 0)}40%,90%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 100% 0 0)}}
+.project-cover .gate-lock{position:absolute;right:10px;top:8px;display:grid;font:8px ui-monospace,monospace;letter-spacing:.14em;color:#d8b076;text-align:right}
+.project-cover .gate-lock em{grid-area:1/1;font-style:normal}
+.project-cover .gate-lock em:first-child{animation:lock-shut 12s ease-in-out infinite}
+.project-cover .gate-lock em:last-child{opacity:0;animation:lock-open 12s ease-in-out infinite}
+@keyframes lock-shut{0%,58%{opacity:1}66%,92%{opacity:0}100%{opacity:1}}
+@keyframes lock-open{0%,58%{opacity:0}66%,92%{opacity:1}100%{opacity:0}}
+.project-cover .gate-card strong{animation:gate-go 12s ease-in-out infinite}
+@keyframes gate-go{0%,60%{transform:scale(1);opacity:.72}68%{transform:scale(1.045);opacity:1}80%,100%{transform:scale(1);opacity:.72}}
+
+/* 08 india-id: validators cycle, each value turns into its masked form */
+.project-cover .id-rows span{justify-content:flex-start}
+.project-cover .id-rows .v{flex:1;display:grid;justify-items:start;font-style:normal}
+.project-cover .id-rows .v em{grid-area:1/1;font-style:normal;animation:id-raw 12s ease-in-out infinite}
+.project-cover .id-rows .v .msk{opacity:0;animation:id-msk 12s ease-in-out infinite}
+.project-cover .id-rows span:nth-child(2) .v em{animation-delay:4s}
+.project-cover .id-rows span:nth-child(3) .v em{animation-delay:8s}
+@keyframes id-raw{0%,44%{opacity:1}54%,100%{opacity:0}}
+@keyframes id-msk{0%,44%{opacity:0}54%,100%{opacity:1}}
+
+/* 09 AWS Secret Sentinel: an object travels S3 to Lambda to DynamoDB, then the alert */
+.project-cover .aws-flow{position:relative}
+.project-cover .aws-node{position:relative;z-index:2}
+.project-cover .aws-object{position:absolute;left:0;top:50%;width:100%;height:0;z-index:1;animation:aws-trip 10s ease-in-out infinite}
+.project-cover .aws-object span{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:2px;background:#ffe3b8;box-shadow:0 0 12px #f0b35eaa}
+@keyframes aws-trip{0%{transform:translateX(16%);opacity:0}7%{opacity:1}24%,34%{transform:translateX(50%)}54%,62%{transform:translateX(84%)}74%{transform:translateX(84%);opacity:1}84%,100%{transform:translateX(84%);opacity:0}}
+.project-cover .aws-node.fn{animation:lambda-hit 10s ease-in-out infinite}
+@keyframes lambda-hit{0%,20%{box-shadow:0 0 24px #f0b35e38}30%,40%{box-shadow:0 0 30px #ffd9a099}50%,100%{box-shadow:0 0 24px #f0b35e38}}
+.project-cover .aws-alert{animation:alert-in 10s ease-in-out infinite}
+@keyframes alert-in{0%,8%{opacity:1;transform:none}20%,58%{opacity:0;transform:translateY(6px)}68%,100%{opacity:1;transform:none}}

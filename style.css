@@ -144,3 +144,6 @@ body{background:var(--bg)}
 @media(prefers-reduced-motion:reduce){#scene .mist,#scene .stars .tw{animation:none}}
 body[data-theme=triage]{--bg:#0c2218;--fg:#e6e9f8;--mut:#b6c7ba;--a:#a5b4fc;--accent:#a5b4fc;--accent2:#a5b4fc;--line:rgba(238,240,226,.24);--card:rgba(14,40,30,.82);--g1:#a5b4fc;--g2:#e6e9f8;--onacc:#07150f;--navbg:rgba(12,34,24,.9)}
 body[data-theme=triage] .demo{background:#06130d;color:#e6e9f8}
+
+.job .cert-id{color:var(--a);border-bottom:1px solid rgba(59,59,181,.35);font-family:ui-monospace,monospace;font-size:.94em;white-space:nowrap}
+.job .cert-id:hover{border-bottom-color:var(--a)}
