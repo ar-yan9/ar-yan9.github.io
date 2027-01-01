@@ -9,3 +9,4 @@
 .paper-wall .frame-card .mat>img{aspect-ratio:auto}
 
 .paper-wall .placeholder{aspect-ratio:1275/1650}
+.verify-link{margin-left:11px;font-size:11px;color:var(--a);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
