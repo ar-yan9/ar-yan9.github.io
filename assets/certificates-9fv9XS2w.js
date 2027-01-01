@@ -1,0 +1,1 @@
+import{n,t}from"./jsx-runtime-DV8nmCms.js";import{t as e}from"./GalleryPage-BwsfZHbl.js";var r=n(),i=t();r.createRoot(document.getElementById(`root`)).render(i.jsx(function(){return i.jsx(e,{kind:`certificates`})},{}));
