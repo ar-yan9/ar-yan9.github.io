@@ -1,0 +1,34 @@
+/* Projects section preview: two-row marquee, bigger heading, plain surface.
+   Loads after projects.css. Everything here is scoped to #projects. */
+
+/* 1. Plain surface for this section only: the mountain backdrop behind the
+      page is opaque-covered here, the rest of the page keeps it. */
+#projects.project-gallery{background:linear-gradient(180deg,#eef0fb,#e9ecf8)}
+
+/* 2. Section heading, dominant */
+.project-heading h2{font-size:clamp(46px,6.4vw,88px);line-height:1.02;letter-spacing:-.055em}
+
+/* 3. The wall becomes two full-bleed rows */
+.project-wall.proj-rows{display:block;padding:46px 0 0}
+.proj-row{overflow:hidden;padding:14px 0;margin-inline:calc(50% - 50vw)}
+.proj-track{display:flex;align-items:flex-start;width:max-content;will-change:transform;
+  animation:proj-slide var(--proj-dur,90s) linear infinite}
+.proj-row[data-dir="right"] .proj-track{animation-direction:reverse}
+.proj-row:hover .proj-track,.proj-row:focus-within .proj-track{animation-play-state:paused}
+body.motion-paused .proj-track{animation-play-state:paused}
+.proj-copy{display:flex;align-items:flex-start}
+.proj-row .project-frame-card{flex:0 0 auto;width:var(--proj-card-w,480px);margin-right:var(--proj-gap,30px)}
+.proj-row .project-frame-card.proj-featured{width:var(--proj-featured-w,1000px)}
+@keyframes proj-slide{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+
+@media(max-width:520px){
+  .project-heading h2{font-size:46px}
+}
+
+/* 4. Reduced motion: no movement, the rows stay scrollable */
+@media (prefers-reduced-motion: reduce){
+  .proj-track{animation:none!important}
+  .proj-row{overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin}
+  .proj-copy.proj-clone{display:none}
+  .proj-row .project-frame-card{scroll-snap-align:center}
+}
