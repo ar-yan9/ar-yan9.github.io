@@ -1,1 +1,0 @@
-import{n,t}from"./jsx-runtime-DLTUuQpH.js";import{t as e}from"./GalleryPage-f85O0tXy.js";var r=n(),i=t();r.createRoot(document.getElementById(`root`)).render(i.jsx(function(){return i.jsx(e,{kind:`research`})},{}));
