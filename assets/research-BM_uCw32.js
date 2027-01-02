@@ -1,1 +1,0 @@
-import{a,i,r}from"./ThemeToggle--bGxrNaM.js";import{t}from"./GalleryPage-vEoQN1PP.js";var n=a(),e=r();i(),n.createRoot(document.getElementById(`root`)).render(e.jsx(function(){return e.jsx(t,{kind:`research`})},{}));
