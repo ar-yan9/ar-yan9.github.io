@@ -1,0 +1,1 @@
+import{a,i,r}from"./ThemeToggle-P6jrZ3hm.js";import{t}from"./GalleryPage-BGFnNMQB.js";var n=a(),e=r();i(),n.createRoot(document.getElementById(`root`)).render(e.jsx(function(){return e.jsx(t,{kind:`certificates`})},{}));
